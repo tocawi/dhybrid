@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaccination Analytics - ToCAWI</title>
+    <title>Vaccination &amp; Sterilization Analytics - ToCAWI</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -32,6 +32,7 @@
             --tocawi-green-hover: #3b6800;
             --tocawi-blue: #3a5cbf;
             --tocawi-blue-hover: #2f4ca8;
+            --tocawi-purple: #6d28d9;
             --dark: #1e293b;
             --bg: #f6f4ee;
             --surface: #ffffff;
@@ -252,7 +253,7 @@
         }
 
         /* ==========================================================================
-           VACCINATION ANALYTICS WORKSPACE (NUMBERS, PIES & BARS ONLY)
+           VACCINATION & STERILIZATION ANALYTICS WORKSPACE
            ========================================================================== */
         .main-wrapper {
             max-width: 1380px;
@@ -314,6 +315,8 @@
             border-radius: 8px;
             cursor: pointer;
             transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
         }
         .btn-header:hover { background-color: #f1f5f9; }
 
@@ -326,6 +329,8 @@
             padding: 7px 12px;
             border-radius: 8px;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
         }
         .btn-header-outline:hover { background-color: rgba(255, 255, 255, 0.15); }
 
@@ -369,7 +374,7 @@
         }
 
         select { max-width: 280px; font-weight: 600; }
-        input[type="text"] { max-width: 300px; width: 100%; }
+        input[type="text"] { max-width: 320px; width: 100%; }
         select:focus, input[type="text"]:focus {
             border-color: var(--tocawi-blue);
             box-shadow: 0 0 0 3px rgba(58, 92, 191, 0.15);
@@ -377,7 +382,7 @@
 
         .numbers-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
             gap: 14px;
             width: 100%;
         }
@@ -417,6 +422,7 @@
         .c-orange { color: var(--tocawi-orange); }
         .c-blue { color: var(--tocawi-blue); }
         .c-red { color: var(--red); }
+        .c-purple { color: var(--tocawi-purple); }
 
         .charts-grid-2 {
             display: grid;
@@ -664,12 +670,13 @@
             </a>
 
             <nav class="desktop-nav">
-                <a href="index.html" class="nav-link active">Analysis</a>
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="analysis.html" class="nav-link active">Analysis</a>
                 <a href="#" class="nav-link">About Us</a>
                 <a href="#" class="nav-link">Our Programs</a>
                 <a href="#" class="nav-link">Get Involved</a>
                 <a href="#" class="nav-link">Blog</a>
-                <a href="#" class="nav-link">Our Partners & Team</a>
+                <a href="#" class="nav-link">Our Partners &amp; Team</a>
                 <a href="#" class="nav-link">Contact Us</a>
                 <a href="#" class="nav-link">Emergency Info</a>
             </nav>
@@ -688,12 +695,13 @@
             <i class="fa-solid xmark-icon fa-xmark"></i>
         </button>
         <nav class="mobile-nav-links">
-            <a href="index.html" class="mobile-link active">Analysis</a>
+            <a href="index.html" class="mobile-link">Dashboard</a>
+            <a href="analysis.html" class="mobile-link active">Analysis</a>
             <a href="#" class="mobile-link">About Us</a>
             <a href="#" class="mobile-link">Our Programs</a>
             <a href="#" class="mobile-link">Get Involved</a>
             <a href="#" class="mobile-link">Blog</a>
-            <a href="#" class="mobile-link">Our Partners & Team</a>
+            <a href="#" class="mobile-link">Our Partners &amp; Team</a>
             <a href="#" class="mobile-link">Contact Us</a>
             <a href="#" class="mobile-link">Emergency Info</a>
         </nav>
@@ -705,13 +713,13 @@
         <!-- Hero Banner -->
         <div class="hero-banner">
             <div>
-                <h2 id="heroTitle">Rabies Vaccination Numbers &amp; Visual Analytics</h2>
-                <p id="heroSubtitle">Viewing Analysis</p>
+                <h2 id="heroTitle">Rabies Vaccination &amp; Sterilization Analytics</h2>
+                <p id="heroSubtitle">Viewing Numbers, Pies &amp; Bars</p>
             </div>
             <div class="header-controls">
                 <span class="status-pill"><span class="dot"></span> <span id="syncStatus">Connecting...</span></span>
                 <button type="button" class="btn-header-outline" onclick="fetchVaccinationData()">&#8635; Refresh</button>
-                <button type="button" class="btn-header" onclick="window.location.href='https://tocawi.github.io/dhybrid/'">Register / Vaccinate</button>
+                <a href="index.html" class="btn-header">Register / Vaccinate</a>
             </div>
         </div>
 
@@ -725,14 +733,14 @@
             </div>
             <div class="filter-group">
                 <label for="keywordFilter">Filter:</label>
-                <input type="text" id="keywordFilter" oninput="renderAllVisuals()" placeholder="Filter by county, subcounty, ward, status..." />
+                <input type="text" id="keywordFilter" oninput="renderAllVisuals()" placeholder="Filter by county, ward, status, sterilization..." />
             </div>
         </section>
 
-        <div id="loadingBanner" class="loading-banner">LOADING VACCINATION DATA...</div>
+        <div id="loadingBanner" class="loading-banner">LOADING VACCINATION &amp; STERILIZATION DATA...</div>
 
-        <!-- 1. Vaccination Numbers -->
-        <section class="numbers-grid" aria-label="Vaccination Numbers">
+        <!-- 1. Vaccination & Sterilization Numbers -->
+        <section class="numbers-grid" aria-label="Vaccination and Sterilization Numbers">
             <div class="number-card">
                 <div class="number-label">Total Animals Recorded</div>
                 <div id="numTotalAnimals" class="number-value c-blue">0</div>
@@ -758,14 +766,19 @@
                 <div id="numCoverage" class="number-value c-blue">0%</div>
                 <div class="number-sub">Vaccinated share of recorded</div>
             </div>
+            <div class="number-card">
+                <div class="number-label">Sterilized Count</div>
+                <div id="numSterilized" class="number-value c-purple">0</div>
+                <div id="numSterilizationRate" class="number-sub">0% of recorded</div>
+            </div>
         </section>
 
-        <!-- 2. Vaccination Pie Charts -->
-        <section class="charts-grid-2" aria-label="Vaccination Pie Charts">
+        <!-- 2. Pie Charts (Vaccination Status, Coverage & Sterilization Status) -->
+        <section class="charts-grid-2" aria-label="Vaccination and Sterilization Pie Charts">
             <div class="panel">
                 <div class="panel-header">
                     <h2>Vaccination Status Pie</h2>
-                    <span class="panel-meta">Breakdown by status</span>
+                    <span class="panel-meta">Breakdown by vaccination status</span>
                 </div>
                 <div class="chart-box"><canvas id="statusPieChart"></canvas></div>
             </div>
@@ -776,10 +789,17 @@
                 </div>
                 <div class="chart-box"><canvas id="coveragePieChart"></canvas></div>
             </div>
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Sterilization Status Pie</h2>
+                    <span class="panel-meta">Breakdown by sterilization status</span>
+                </div>
+                <div class="chart-box"><canvas id="sterilizationPieChart"></canvas></div>
+            </div>
         </section>
 
-        <!-- 3. Vaccination Bar Charts -->
-        <section class="charts-grid-2" aria-label="Vaccination Bar Charts">
+        <!-- 3. Bar Charts (Vaccinations & Sterilizations by County and Area) -->
+        <section class="charts-grid-2" aria-label="Vaccination and Sterilization Bar Charts">
             <div class="panel">
                 <div class="panel-header">
                     <h2>Vaccinations by County (Bar)</h2>
@@ -793,6 +813,13 @@
                     <span class="panel-meta">Vaccinated count per area</span>
                 </div>
                 <div class="chart-box"><canvas id="areaBarChart"></canvas></div>
+            </div>
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Sterilizations by County / Area (Bar)</h2>
+                    <span class="panel-meta">Sterilized count per county or area</span>
+                </div>
+                <div class="chart-box"><canvas id="sterilizationBarChart"></canvas></div>
             </div>
         </section>
 
@@ -838,11 +865,11 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWA7gkFJqPCGwif7k241UruSBjXg8XFmkAUkRhfTVQPuB4Wttnh-cyLANH41V06MvB/exec";
-        const CACHE_KEY = "tocawi_17_vaccination_visuals_cache_v1";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzGB2pgcXnUxBeOgUOBZ9ow6uJ7b_U46qPfKtG2X5knEJtCiHeBz5e9h4n4ic9Kc50/exec";
+        const CACHE_KEY = "tocawi_17_vaccination_visuals_cache_v2";
 
         let allRecords = [];
-        let statusPieChart, coveragePieChart, countyBarChart, areaBarChart;
+        let statusPieChart, coveragePieChart, sterilizationPieChart, countyBarChart, areaBarChart, sterilizationBarChart;
 
         document.addEventListener('DOMContentLoaded', function() {
             const siteHeader = document.getElementById('siteHeader');
@@ -906,6 +933,16 @@
             return 'Pending';
         }
 
+        function normalizeSterilizationStatus(rawSterile) {
+            const s = String(rawSterile || '').trim().toLowerCase();
+            if (!s) return 'Not Specified';
+            if (s === 'sterilized' || s === 'spayed' || s === 'neutered' || s === 'yes') return 'Sterilized';
+            if (s === 'intact' || s === 'not sterilized' || s === 'no') return 'Intact';
+            if (s === 'scheduled') return 'Scheduled';
+            if (s === 'deferred') return 'Deferred';
+            return String(rawSterile).trim();
+        }
+
         function normalizeRecords(rawList) {
             if (!Array.isArray(rawList)) return [];
             return rawList.map(item => ({
@@ -916,7 +953,10 @@
                 dogName: String(item.dogName || item.PetName || '').trim(),
                 ownerName: String(item.ownerName || '').trim(),
                 certificateNo: String(item.certificateNo || item.PUID || '').trim(),
-                vaccinationStatus: normalizeStatus(item.vaccinationStatus || item.status)
+                vaccinationStatus: normalizeStatus(item.vaccinationStatus || item.status),
+                sterilizationStatus: normalizeSterilizationStatus(item.sterilizationStatus),
+                sterilizationType: String(item.sterilizationType || '').trim(),
+                sterilizationDate: String(item.sterilizationDate || '').trim()
             }));
         }
 
@@ -944,7 +984,8 @@
                     r.county.toLowerCase() === selectedCounty.toLowerCase();
                 const matchesQuery = !query || [
                     r.county, r.subcounty, r.ward, r.location,
-                    r.dogName, r.ownerName, r.certificateNo, r.vaccinationStatus
+                    r.dogName, r.ownerName, r.certificateNo, r.vaccinationStatus,
+                    r.sterilizationStatus, r.sterilizationType
                 ].some(val => (val || '').toLowerCase().includes(query));
                 return matchesCounty && matchesQuery;
             });
@@ -953,9 +994,8 @@
         function renderAllVisuals() {
             const rows = getFilteredRecords();
             const selectedCounty = document.getElementById('countyFilter').value;
-            const scopeLabel = (!selectedCounty || selectedCounty === '__ALL__')
-                ? 'All Counties'
-                : `${selectedCounty} County`;
+            const isAllCounties = !selectedCounty || selectedCounty === '__ALL__';
+            const scopeLabel = isAllCounties ? 'All Counties' : `${selectedCounty} County`;
 
             const total = rows.length;
             const vaccinated = rows.filter(r => r.vaccinationStatus === 'Vaccinated').length;
@@ -966,14 +1006,25 @@
             const notVaccinated = total - vaccinated;
             const coveragePct = total > 0 ? Math.round((vaccinated / total) * 100) : 0;
 
+            const sterilizedRows = rows.filter(r => r.sterilizationStatus === 'Sterilized');
+            const sterilizedCount = sterilizedRows.length;
+            const sterilizationRatePct = total > 0 ? Math.round((sterilizedCount / total) * 100) : 0;
+
+            const intactCount = rows.filter(r => r.sterilizationStatus === 'Intact').length;
+            const sterileScheduledCount = rows.filter(r => r.sterilizationStatus === 'Scheduled').length;
+            const sterileDeferredCount = rows.filter(r => r.sterilizationStatus === 'Deferred').length;
+            const sterileUnspecifiedCount = rows.filter(r => r.sterilizationStatus === 'Not Specified').length;
+
             // Update Numbers
-            document.getElementById('heroTitle').textContent = `Rabies Vaccination Numbers & Visual Analytics — ${scopeLabel}`;
+            document.getElementById('heroTitle').textContent = `Rabies Vaccination & Sterilization Analytics — ${scopeLabel}`;
             document.getElementById('numScopeNote').textContent = `Filtered view: ${scopeLabel}`;
             document.getElementById('numTotalAnimals').textContent = total;
             document.getElementById('numVaccinated').textContent = vaccinated;
             document.getElementById('numPendingBooster').textContent = pendingOrBooster;
             document.getElementById('numDeferred').textContent = deferred;
             document.getElementById('numCoverage').textContent = `${coveragePct}%`;
+            document.getElementById('numSterilized').textContent = sterilizedCount;
+            document.getElementById('numSterilizationRate').textContent = `${sterilizationRatePct}% of recorded`;
 
             // Pie Chart 1: Vaccination Status Breakdown
             const ctxStatusPie = document.getElementById('statusPieChart').getContext('2d');
@@ -1008,6 +1059,29 @@
                     datasets: [{
                         data: [vaccinated, notVaccinated],
                         backgroundColor: ['#3a5cbf', '#e07a41'],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#333333', font: { family: 'Inter', weight: '600' } } }
+                    }
+                }
+            });
+
+            // Pie Chart 3: Sterilization Status Breakdown
+            const ctxSterilePie = document.getElementById('sterilizationPieChart').getContext('2d');
+            if (sterilizationPieChart) sterilizationPieChart.destroy();
+            sterilizationPieChart = new Chart(ctxSterilePie, {
+                type: 'pie',
+                data: {
+                    labels: ['Sterilized', 'Intact', 'Scheduled', 'Deferred', 'Not Specified'],
+                    datasets: [{
+                        data: [sterilizedCount, intactCount, sterileScheduledCount, sterileDeferredCount, sterileUnspecifiedCount],
+                        backgroundColor: ['#6d28d9', '#0ea5e9', '#f59e0b', '#dc2626', '#94a3b8'],
                         borderColor: '#ffffff',
                         borderWidth: 2
                     }]
@@ -1073,6 +1147,43 @@
                         label: 'Vaccinated Animals',
                         data: areaValues,
                         backgroundColor: '#457a00',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: '#4a4a4a', font: { family: 'Inter' } }, grid: { color: '#e2e8f0' } },
+                        y: { beginAtZero: true, ticks: { color: '#4a4a4a', precision: 0, font: { family: 'Inter' } }, grid: { color: '#e2e8f0' } }
+                    }
+                }
+            });
+
+            // Bar Chart 3: Sterilized Count by County (or Ward/Sub-County when a single county is selected)
+            const sterileAreaCounts = {};
+            sterilizedRows.forEach(r => {
+                const key = isAllCounties
+                    ? (r.county || 'Unspecified')
+                    : (r.ward || r.subcounty || r.county || 'Unspecified Area');
+                sterileAreaCounts[key] = (sterileAreaCounts[key] || 0) + 1;
+            });
+            const sterileAreaLabels = Object.keys(sterileAreaCounts)
+                .sort((a, b) => sterileAreaCounts[b] - sterileAreaCounts[a])
+                .slice(0, 12);
+            const sterileAreaValues = sterileAreaLabels.map(k => sterileAreaCounts[k]);
+
+            const ctxSterileBar = document.getElementById('sterilizationBarChart').getContext('2d');
+            if (sterilizationBarChart) sterilizationBarChart.destroy();
+            sterilizationBarChart = new Chart(ctxSterileBar, {
+                type: 'bar',
+                data: {
+                    labels: sterileAreaLabels,
+                    datasets: [{
+                        label: 'Sterilized Animals',
+                        data: sterileAreaValues,
+                        backgroundColor: '#6d28d9',
                         borderRadius: 6
                     }]
                 },
