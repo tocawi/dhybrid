@@ -348,6 +348,132 @@
         }
         .btn-header-outline:hover { background-color: rgba(255, 255, 255, 0.15); }
 
+        /* Auth & Approval Bar */
+        .auth-bar {
+            background: var(--surface);
+            padding: 14px 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .auth-status-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+        }
+
+        .auth-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 700;
+        }
+
+        .auth-badge.authed { background: #d1fae5; color: #047857; }
+        .auth-badge.guest { background: #fef3c7; color: #92400e; }
+
+        .btn-auth {
+            background-color: var(--tocawi-blue);
+            color: #ffffff;
+            border: none;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 7px 13px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-auth:hover { background-color: var(--tocawi-blue-hover); }
+
+        .btn-auth-secondary {
+            background-color: var(--surface-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-auth-secondary:hover { background-color: #f1f5f9; }
+
+        .approval-wait-banner {
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            color: #1e3a8a;
+            padding: 12px 18px;
+            border-radius: var(--radius);
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .approval-wait-banner.denied {
+            background: var(--red-bg);
+            border-color: #fca5a5;
+            color: var(--red-text);
+        }
+
+        .approval-wait-banner.approved {
+            background: #d1fae5;
+            border-color: #6ee7b7;
+            color: #065f46;
+        }
+
+        /* Auth Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 1200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 440px;
+            width: 100%;
+            padding: 24px;
+        }
+
+        .modal-card h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .modal-card p {
+            font-size: 0.78rem;
+            color: var(--clr-text-muted);
+            margin-bottom: 14px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 16px;
+        }
+
         .county-switcher-bar {
             background: var(--surface);
             padding: 14px 20px;
@@ -549,7 +675,7 @@
 
         .form-scroll {
             width: 100%;
-            max-height: 640px;
+            max-height: 680px;
             overflow-y: auto;
             overflow-x: auto;
             padding-right: 4px;
@@ -597,6 +723,19 @@
         }
         .section-tag:first-of-type { margin-top: 0; }
 
+        .optional-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: var(--surface-alt);
+            color: var(--clr-text-muted);
+            border: 1px solid var(--border);
+            padding: 1px 6px;
+            border-radius: 999px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
         .grid-2 {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
@@ -634,7 +773,7 @@
             white-space: nowrap;
         }
 
-        input[type="text"], input[type="tel"], select, textarea {
+        input[type="text"], input[type="tel"], input[type="password"], input[type="date"], select, textarea {
             width: 100%;
             min-width: 0;
             padding: 9px 12px;
@@ -796,7 +935,7 @@
         }
         table {
             width: 100%;
-            min-width: 760px;
+            min-width: 780px;
             border-collapse: collapse;
             font-size: 0.79rem;
             text-align: left;
@@ -834,6 +973,7 @@
         .pill-pending { background: #fef3c7; color: #92400e; }
         .pill-booster { background: #dbeafe; color: #1e40af; }
         .pill-deferred { background: #ffe4e6; color: #9f1239; }
+        .pill-sterile { background: #ede9fe; color: #5b21b6; margin-top: 4px; }
 
         .row-actions { display: flex; gap: 8px; justify-content: flex-end; white-space: nowrap; }
         .btn-act { background: none; border: none; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
@@ -1196,6 +1336,24 @@
             </div>
         </div>
 
+        <!-- Authentication & Email Approval Bar -->
+        <section class="auth-bar" aria-label="Officer Authentication">
+            <div class="auth-status-group">
+                <span id="authBadge" class="auth-badge guest"><i class="fa-solid fa-lock"></i> Read-Only / Sign In Required for Sync</span>
+                <span id="authUserSummary" class="county-location-meta">SHA-256 credentials + YES/NO email approval (thetailsofcare@gmail.com)</span>
+            </div>
+            <div class="header-controls">
+                <button type="button" id="btnOpenLogin" class="btn-auth" onclick="openAuthModal()">Sign In (SHA-256)</button>
+                <button type="button" id="btnLogout" class="btn-auth-secondary hidden" onclick="logoutAuth()">Sign Out</button>
+            </div>
+        </section>
+
+        <!-- Live YES/NO Email Approval Waiting Status Banner -->
+        <div id="approvalBanner" class="approval-wait-banner hidden" role="status" aria-live="polite">
+            <div id="approvalBannerText">Waiting for YES/NO approval email...</div>
+            <button type="button" class="btn-auth-secondary" onclick="cancelPendingChallenge()">Cancel Wait</button>
+        </div>
+
         <!-- County Selection & Automatic Refresh Bar -->
         <section class="county-switcher-bar" aria-label="County Data Selector">
             <div class="county-switcher-left">
@@ -1394,6 +1552,43 @@
                                 </div>
                             </div>
 
+                            <div class="section-tag">4. Sterilization Details <span class="optional-badge">Optional</span></div>
+
+                            <div class="grid-2">
+                                <div class="field">
+                                    <label for="sterilizationStatus">Sterilization Status</label>
+                                    <select id="sterilizationStatus" onchange="handleSterilizationChange()">
+                                        <option value="">Not Specified / None</option>
+                                        <option value="Sterilized">Sterilized (Spayed / Neutered)</option>
+                                        <option value="Intact">Intact (Not Sterilized)</option>
+                                        <option value="Scheduled">Scheduled for Sterilization</option>
+                                        <option value="Deferred">Deferred</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="sterilizationDate">Sterilization Date</label>
+                                    <input type="date" id="sterilizationDate" />
+                                </div>
+                            </div>
+
+                            <div class="grid-2">
+                                <div class="field">
+                                    <label for="sterilizationType">Procedure Type</label>
+                                    <select id="sterilizationType">
+                                        <option value="">-- Optional --</option>
+                                        <option value="Spay (Ovariohysterectomy)">Spay (Ovariohysterectomy)</option>
+                                        <option value="Neuter (Castration)">Neuter (Castration)</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="sterilizationNotes">Sterilization Notes / Clinic</label>
+                                    <input type="text" id="sterilizationNotes" placeholder="Optional vet/clinic notes" />
+                                </div>
+                            </div>
+
+                            <div class="section-tag">5. Enumerator Attribution</div>
+
                             <div class="field">
                                 <label for="recordedBy">Recorded By (Enumerator / Officer)</label>
                                 <input type="text" id="recordedBy" placeholder="e.g. Dr. Kamau / AHA Wambua" />
@@ -1418,7 +1613,7 @@
                 </div>
 
                 <div class="filter-bar">
-                    <input type="text" id="searchInput" oninput="renderTable()" placeholder="Search owner, contact, dog, village, cert no..." />
+                    <input type="text" id="searchInput" oninput="renderTable()" placeholder="Search owner, contact, dog, village, cert, sterilization..." />
                     <select id="filterSubcounty" onchange="handleFilterSubcountyChange()">
                         <option value="">All Sub-Counties</option>
                     </select>
@@ -1442,7 +1637,7 @@
                                 <th>Owner &amp; Contact</th>
                                 <th>Dog &amp; Description</th>
                                 <th>GPS Coordinates</th>
-                                <th>Status &amp; Cert</th>
+                                <th>Status, Cert &amp; Sterilization</th>
                                 <th style="text-align: right;">Actions</th>
                             </tr>
                         </thead>
@@ -1461,6 +1656,29 @@
         </section>
 
     </main>
+
+    <!-- Username + SHA-256 Password Modal -->
+    <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <div class="modal-card">
+            <h3 id="authModalTitle">Officer Sign-In (SHA-256 + Email Approval)</h3>
+            <p>Password is hashed locally with SHA-256 before sending. Every login or write/delete requires a <strong>YES/NO</strong> approval sent to <strong>thetailsofcare@gmail.com</strong>.</p>
+            <form id="authLoginForm">
+                <div class="field">
+                    <label for="authUsername">Username <span class="req">*</span></label>
+                    <input type="text" id="authUsername" required autocomplete="username" placeholder="e.g. field_officer" />
+                </div>
+                <div class="field">
+                    <label for="authPassword">Password <span class="req">*</span></label>
+                    <input type="password" id="authPassword" required autocomplete="current-password" placeholder="Enter password" />
+                </div>
+                <div id="authModalError" class="gps-msg" style="color: var(--red); display: none;"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-auth-secondary" onclick="closeAuthModal()">Cancel</button>
+                    <button type="submit" id="btnAuthSubmit" class="btn-auth">Request Login Approval</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Footer Area -->
     <footer class="site-footer">
@@ -1507,17 +1725,275 @@
     <!-- Leaflet & App Script Logic -->
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script>
-        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxWA7gkFJqPCGwif7k241UruSBjXg8XFmkAUkRhfTVQPuB4Wttnh-cyLANH41V06MvB/exec";
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzGB2pgcXnUxBeOgUOBZ9ow6uJ7b_U46qPfKtG2X5knEJtCiHeBz5e9h4n4ic9Kc50/exec";
         const KENYA_HIERARCHY_URL = "https://raw.githubusercontent.com/open-admin-data/kenya-administrative-divisions/master/data/hierarchy.json";
 
         const STORAGE_KEY = "tocawi_kenya_rabies_records_v2";
+        const DELETED_IDS_KEY = "tocawi_kenya_deleted_ids_v2";
         const STICKY_KEY = "tocawi_kenya_sticky_meta_v2";
         const SELECTED_COUNTY_KEY = "tocawi_selected_county_v2";
+        const AUTH_SESSION_KEY = "tocawi_auth_session_v1";
 
         let kenyaCounties = [];
         let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        let deletedIds = new Set(JSON.parse(localStorage.getItem(DELETED_IDS_KEY)) || []);
         let activeCountyName = localStorage.getItem(SELECTED_COUNTY_KEY) || "Makueni";
         let activeBreakdownSubcounty = "";
+
+        // Auth state: { username, passwordHash, role, displayName, approvedAt }
+        let authSession = JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY)) || null;
+        let pendingAuthCallback = null;
+        let activeChallengeId = null;
+        let challengePollTimer = null;
+        let pendingActionAfterLogin = null;
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        async function computeSha256Hex(plainText) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(String(plainText || ""));
+            const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, "0")).join("").toLowerCase();
+        }
+
+        function setApprovalBanner(mode, text) {
+            const banner = document.getElementById("approvalBanner");
+            const txtEl = document.getElementById("approvalBannerText");
+            banner.classList.remove("hidden", "denied", "approved");
+            if (!mode) {
+                banner.classList.add("hidden");
+                return;
+            }
+            if (mode === "denied") banner.classList.add("denied");
+            if (mode === "approved") banner.classList.add("approved");
+            txtEl.textContent = text;
+        }
+
+        function cancelPendingChallenge() {
+            if (challengePollTimer) {
+                clearTimeout(challengePollTimer);
+                challengePollTimer = null;
+            }
+            activeChallengeId = null;
+            pendingAuthCallback = null;
+            pendingActionAfterLogin = null;
+            setApprovalBanner(null, "");
+            setAuthModalBusy(false);
+        }
+
+        function setAuthModalBusy(busy) {
+            const btn = document.getElementById("btnAuthSubmit");
+            if (btn) {
+                btn.disabled = busy;
+                btn.textContent = busy ? "Waiting for Email YES/NO..." : "Request Login Approval";
+            }
+        }
+
+        function openAuthModal(afterLoginFn = null) {
+            pendingActionAfterLogin = afterLoginFn || null;
+            document.getElementById("authModalError").style.display = "none";
+            document.getElementById("authModalError").textContent = "";
+            if (authSession && authSession.username) {
+                document.getElementById("authUsername").value = authSession.username;
+            }
+            document.getElementById("authPassword").value = "";
+            document.getElementById("authModal").classList.remove("hidden");
+            document.getElementById("authUsername").focus();
+        }
+
+        function closeAuthModal() {
+            document.getElementById("authModal").classList.add("hidden");
+            setAuthModalBusy(false);
+        }
+
+        function logoutAuth() {
+            cancelPendingChallenge();
+            authSession = null;
+            sessionStorage.removeItem(AUTH_SESSION_KEY);
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            const badge = document.getElementById("authBadge");
+            const summary = document.getElementById("authUserSummary");
+            const btnLogin = document.getElementById("btnOpenLogin");
+            const btnLogout = document.getElementById("btnLogout");
+
+            if (authSession && authSession.username && authSession.passwordHash) {
+                badge.className = "auth-badge authed";
+                badge.innerHTML = `<i class="fa-solid fa-shield-check"></i> Verified: ${escapeHtml(authSession.displayName || authSession.username)}`;
+                summary.textContent = `User: ${authSession.username} • SHA-256 active • Email YES/NO verified`;
+                btnLogin.textContent = "Re-Verify / Switch User";
+                btnLogout.classList.remove("hidden");
+            } else {
+                badge.className = "auth-badge guest";
+                badge.innerHTML = `<i class="fa-solid fa-lock"></i> Sign In Required for Sync`;
+                summary.textContent = "SHA-256 credentials + YES/NO email approval (thetailsofcare@gmail.com)";
+                btnLogin.textContent = "Sign In (SHA-256)";
+                btnLogout.classList.add("hidden");
+            }
+        }
+
+        /**
+         * Sends a POST request to GAS backend and polls `poll_challenge` if the backend
+         * returns `status: "pending"` while waiting for YES/NO on thetailsofcare@gmail.com.
+         */
+        function submitAuthenticatedPost(payloadObj, onComplete) {
+            if (!GAS_WEB_APP_URL) {
+                if (onComplete) onComplete({ status: "error", message: "Backend URL not configured." });
+                return;
+            }
+
+            cancelPendingChallenge();
+            pendingAuthCallback = onComplete || null;
+            setApprovalBanner("pending", "Sending request & dispatching YES/NO approval email to thetailsofcare@gmail.com...");
+
+            // Note: GAS web apps can return JSON or opaque responses depending on redirect/CORS;
+            // we use standard POST and fall back to polling if needed.
+            fetch(GAS_WEB_APP_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payloadObj)
+            })
+            .then(async (res) => {
+                const text = await res.text();
+                try {
+                    return JSON.parse(text);
+                } catch (e) {
+                    return { status: "error", message: "Unexpected backend response." };
+                }
+            })
+            .then((data) => {
+                processChallengeResponse(data);
+            })
+            .catch((err) => {
+                console.error("Auth/Sync POST error:", err);
+                setApprovalBanner("denied", "Network/CORS error contacting GAS backend. Ensure GAS Web App is deployed to 'Anyone'.");
+                setAuthModalBusy(false);
+                if (pendingAuthCallback) {
+                    const cb = pendingAuthCallback;
+                    pendingAuthCallback = null;
+                    cb({ status: "error", message: err.message });
+                }
+            });
+        }
+
+        function pollChallengeUntilDecided(challengeId) {
+            if (!challengeId || activeChallengeId !== challengeId) return;
+
+            const pollUrl = `${GAS_WEB_APP_URL}?action=poll_challenge&challengeId=${encodeURIComponent(challengeId)}&_t=${Date.now()}`;
+            fetch(pollUrl)
+                .then(res => res.json())
+                .then((data) => {
+                    if (activeChallengeId !== challengeId) return;
+                    processChallengeResponse(data);
+                })
+                .catch((err) => {
+                    console.warn("Poll retry:", err);
+                    if (activeChallengeId === challengeId) {
+                        challengePollTimer = setTimeout(() => pollChallengeUntilDecided(challengeId), 3000);
+                    }
+                });
+        }
+
+        function processChallengeResponse(data) {
+            if (!data) return;
+
+            if (data.status === "pending" && data.challengeId) {
+                activeChallengeId = data.challengeId;
+                setApprovalBanner(
+                    "pending",
+                    `⏳ Waiting for YES/NO answer at thetailsofcare@gmail.com (Challenge ${String(data.challengeId).slice(0, 8)}...). Please click YES or NO in the email.`
+                );
+                challengePollTimer = setTimeout(() => pollChallengeUntilDecided(data.challengeId), 2500);
+                return;
+            }
+
+            activeChallengeId = null;
+            if (challengePollTimer) {
+                clearTimeout(challengePollTimer);
+                challengePollTimer = null;
+            }
+            setAuthModalBusy(false);
+
+            if (data.status === "success" && (data.approved === true || data.status === "success")) {
+                setApprovalBanner("approved", "✔ Approved via YES email confirmation!");
+                setTimeout(() => {
+                    if (!activeChallengeId) setApprovalBanner(null, "");
+                }, 4000);
+                if (pendingAuthCallback) {
+                    const cb = pendingAuthCallback;
+                    pendingAuthCallback = null;
+                    cb(data);
+                }
+            } else {
+                const msg = data.message || "Request denied or unauthorized.";
+                setApprovalBanner("denied", `✖ ${msg}`);
+                if (pendingAuthCallback) {
+                    const cb = pendingAuthCallback;
+                    pendingAuthCallback = null;
+                    cb(data);
+                }
+            }
+        }
+
+        document.getElementById("authLoginForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const username = document.getElementById("authUsername").value.trim();
+            const plainPassword = document.getElementById("authPassword").value;
+            const errEl = document.getElementById("authModalError");
+            errEl.style.display = "none";
+
+            if (!username || !plainPassword) {
+                errEl.textContent = "Username and password are required.";
+                errEl.style.display = "block";
+                return;
+            }
+
+            setAuthModalBusy(true);
+            const passwordHash = await computeSha256Hex(plainPassword);
+            document.getElementById("authPassword").value = "";
+
+            submitAuthenticatedPost(
+                {
+                    action: "login",
+                    auth: { username, passwordHash }
+                },
+                (resp) => {
+                    if (resp && resp.status === "success") {
+                        const userInfo = resp.user || {};
+                        authSession = {
+                            username: userInfo.username || username,
+                            passwordHash: passwordHash,
+                            role: userInfo.role || "enumerator",
+                            displayName: userInfo.displayName || userInfo.username || username,
+                            approvedAt: new Date().toISOString()
+                        };
+                        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(authSession));
+                        updateAuthUI();
+                        closeAuthModal();
+
+                        if (typeof pendingActionAfterLogin === "function") {
+                            const nextFn = pendingActionAfterLogin;
+                            pendingActionAfterLogin = null;
+                            nextFn();
+                        }
+                    } else {
+                        errEl.textContent = (resp && resp.message) || "Authentication failed or denied.";
+                        errEl.style.display = "block";
+                        setAuthModalBusy(false);
+                    }
+                }
+            );
+        });
 
         const map = L.map('map').setView([-1.2921, 36.8219], 7);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -1694,7 +2170,10 @@
             mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
 
             document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') closeMobileMenu();
+                if (e.key === 'Escape') {
+                    closeMobileMenu();
+                    closeAuthModal();
+                }
             });
 
             window.addEventListener('resize', function() {
@@ -1715,6 +2194,7 @@
             });
 
             updateHeaderOnScroll();
+            updateAuthUI();
         });
 
         function generateRecordId() {
@@ -2008,6 +2488,14 @@
             }
         }
 
+        function handleSterilizationChange() {
+            const status = document.getElementById("sterilizationStatus").value;
+            const dateInput = document.getElementById("sterilizationDate");
+            if (status === "Sterilized" && !dateInput.value) {
+                dateInput.value = new Date().toISOString().slice(0, 10);
+            }
+        }
+
         function setUnnamedDog() {
             document.getElementById("dogName").value = "Unnamed";
         }
@@ -2078,6 +2566,11 @@
                 vaccinationStatus: document.getElementById("vaccinationStatus").value,
                 certificateNo: document.getElementById("certificateNo").value.trim(),
                 vaccineBatchNo: document.getElementById("vaccineBatchNo").value.trim(),
+                // Optional Sterilization Data
+                sterilizationStatus: document.getElementById("sterilizationStatus").value.trim(),
+                sterilizationDate: document.getElementById("sterilizationDate").value.trim(),
+                sterilizationType: document.getElementById("sterilizationType").value.trim(),
+                sterilizationNotes: document.getElementById("sterilizationNotes").value.trim(),
                 recordedBy: document.getElementById("recordedBy").value.trim(),
                 createdAt: new Date().toISOString()
             };
@@ -2094,30 +2587,50 @@
 
         function saveToStorage() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(Array.from(deletedIds)));
             saveStickyFields();
             populateBreakdownSubcountyDropdown();
             populateTableFilterSubcounties();
             refreshDashboard();
         }
 
-        document.getElementById("campaignForm").addEventListener("submit", function (e) {
-            e.preventDefault();
-            const record = buildRecordFromForm(false);
-            const editingId = document.getElementById("editingId").value;
-
-            if (editingId) {
-                const idx = records.findIndex(r => r.id === editingId);
+        function commitRecordLocally(record, isEditing) {
+            deletedIds.delete(record.id);
+            if (isEditing) {
+                const idx = records.findIndex(r => r.id === record.id);
                 if (idx !== -1) records[idx] = record;
+                else records.unshift(record);
                 cancelEdit(false);
             } else {
                 records.unshift(record);
             }
-
             ensureActiveCountyMatchesRecord(record);
             saveToStorage();
-            resetFullForm();
-            sendRecordToCloud(record);
-            document.getElementById("gpsMsg").textContent = "Record saved and synced!";
+        }
+
+        document.getElementById("campaignForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const isEditing = Boolean(document.getElementById("editingId").value);
+            const record = buildRecordFromForm(false);
+
+            const runSave = () => {
+                sendRecordToCloud(record, (resp) => {
+                    if (resp && resp.status === "success") {
+                        commitRecordLocally(record, isEditing);
+                        resetFullForm();
+                        document.getElementById("gpsMsg").textContent = "Approved via email & synced to cloud!";
+                    } else {
+                        document.getElementById("gpsMsg").textContent = (resp && resp.message) || "Record not saved (denied or unauthorized).";
+                    }
+                });
+            };
+
+            if (!authSession || !authSession.username || !authSession.passwordHash) {
+                openAuthModal(runSave);
+                return;
+            }
+
+            runSave();
         });
 
         function saveAndAddAnotherDog() {
@@ -2129,31 +2642,54 @@
 
             document.getElementById("editingId").value = "";
             const record = buildRecordFromForm(true);
-            records.unshift(record);
 
-            ensureActiveCountyMatchesRecord(record);
-            saveToStorage();
-            sendRecordToCloud(record);
+            const runSaveAnother = () => {
+                sendRecordToCloud(record, (resp) => {
+                    if (resp && resp.status === "success") {
+                        commitRecordLocally(record, false);
 
-            document.getElementById("dogName").value = "";
-            document.getElementById("dogDescription").value = "";
-            document.getElementById("certificateNo").value = "";
-            document.getElementById("vaccinationStatus").value = "Vaccinated";
-            handleStatusChange();
+                        document.getElementById("dogName").value = "";
+                        document.getElementById("dogDescription").value = "";
+                        document.getElementById("certificateNo").value = "";
+                        document.getElementById("vaccinationStatus").value = "Vaccinated";
+                        document.getElementById("sterilizationStatus").value = "";
+                        document.getElementById("sterilizationDate").value = "";
+                        document.getElementById("sterilizationType").value = "";
+                        document.getElementById("sterilizationNotes").value = "";
+                        handleStatusChange();
 
-            document.getElementById("dogName").focus();
-            document.getElementById("gpsMsg").textContent =
-                `Saved ${record.dogName}! Location, Owner, GPS, Batch & Officer kept; enter next dog details.`;
+                        document.getElementById("dogName").focus();
+                        document.getElementById("gpsMsg").textContent =
+                            `Approved & saved ${record.dogName}! Location, Owner, GPS, Batch & Officer kept; enter next dog details.`;
+                    } else {
+                        document.getElementById("gpsMsg").textContent = (resp && resp.message) || "Record not saved (denied or unauthorized).";
+                    }
+                });
+            };
+
+            if (!authSession || !authSession.username || !authSession.passwordHash) {
+                openAuthModal(runSaveAnother);
+                return;
+            }
+
+            runSaveAnother();
         }
 
-        function sendRecordToCloud(record) {
+        function sendRecordToCloud(record, callback) {
             if (!GAS_WEB_APP_URL) return;
-            fetch(GAS_WEB_APP_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(record)
-            }).catch(err => console.error("Cloud sync error:", err));
+            submitAuthenticatedPost(
+                {
+                    action: "upsert",
+                    ...record,
+                    auth: {
+                        username: authSession.username,
+                        passwordHash: authSession.passwordHash
+                    }
+                },
+                (resp) => {
+                    if (callback) callback(resp);
+                }
+            );
         }
 
         function loadCloudData(countyScope = activeCountyName) {
@@ -2172,11 +2708,12 @@
                 .then(res => res.json())
                 .then(data => {
                     if (data && Array.isArray(data.records)) {
+                        const cleanCloud = data.records.filter(r => !deletedIds.has(String(r.id)));
                         if (!countyScope || countyScope === "__ALL__") {
-                            records = data.records;
+                            records = cleanCloud;
                         } else {
-                            const otherCounties = records.filter(r => !matchesCounty(r, countyScope));
-                            records = [...data.records, ...otherCounties];
+                            const otherCounties = records.filter(r => !matchesCounty(r, countyScope) && !deletedIds.has(String(r.id)));
+                            records = [...cleanCloud, ...otherCounties];
                         }
                         localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
                         populateBreakdownSubcountyDropdown();
@@ -2241,6 +2778,13 @@
             handleStatusChange();
             document.getElementById("certificateNo").value = rec.certificateNo || "";
             document.getElementById("vaccineBatchNo").value = rec.vaccineBatchNo || "";
+
+            // Optional Sterilization Data
+            document.getElementById("sterilizationStatus").value = rec.sterilizationStatus || "";
+            document.getElementById("sterilizationDate").value = rec.sterilizationDate || "";
+            document.getElementById("sterilizationType").value = rec.sterilizationType || "";
+            document.getElementById("sterilizationNotes").value = rec.sterilizationNotes || "";
+
             document.getElementById("recordedBy").value = rec.recordedBy || "";
 
             document.getElementById("formHeading").textContent = "Update Dog Record";
@@ -2260,9 +2804,34 @@
 
         function deleteRecord(id) {
             if (!confirm("Are you sure you want to delete this record?")) return;
-            records = records.filter(r => r.id !== id);
-            if (document.getElementById("editingId").value === id) cancelEdit();
-            saveToStorage();
+
+            const runDelete = () => {
+                submitAuthenticatedPost(
+                    {
+                        action: "delete",
+                        id: id,
+                        auth: {
+                            username: authSession.username,
+                            passwordHash: authSession.passwordHash
+                        }
+                    },
+                    (resp) => {
+                        if (resp && resp.status === "success") {
+                            records = records.filter(r => r.id !== id);
+                            deletedIds.add(String(id));
+                            if (document.getElementById("editingId").value === id) cancelEdit();
+                            saveToStorage();
+                        }
+                    }
+                );
+            };
+
+            if (!authSession || !authSession.username || !authSession.passwordHash) {
+                openAuthModal(runDelete);
+                return;
+            }
+
+            runDelete();
         }
 
         function matchesCounty(record, countyName) {
@@ -2271,7 +2840,7 @@
         }
 
         function getCountyRecords(countyName = activeCountyName) {
-            return records.filter(r => matchesCounty(r, countyName));
+            return records.filter(r => matchesCounty(r, countyName) && !deletedIds.has(String(r.id)));
         }
 
         function renderWardBreakdownStrip() {
@@ -2299,7 +2868,7 @@
                     } else {
                         allWards.forEach(wName => {
                             const cnt = subRecords.filter(r => r.ward === wName).length;
-                            pillsContainer.innerHTML += `<span class="ward-pill">${wName}: <strong>${cnt}</strong></span>`;
+                            pillsContainer.innerHTML += `<span class="ward-pill">${escapeHtml(wName)}: <strong>${cnt}</strong></span>`;
                         });
                     }
                     return;
@@ -2316,7 +2885,7 @@
                     pillsContainer.innerHTML = '<span class="ward-pill">No records yet</span>';
                 } else {
                     entries.forEach(([name, count]) => {
-                        pillsContainer.innerHTML += `<span class="ward-pill">${name}: <strong>${count}</strong></span>`;
+                        pillsContainer.innerHTML += `<span class="ward-pill">${escapeHtml(name)}: <strong>${count}</strong></span>`;
                     });
                 }
                 return;
@@ -2339,7 +2908,7 @@
                 } else {
                     displayWards.forEach(wName => {
                         const cnt = subScopedRecords.filter(r => r.ward === wName).length;
-                        pillsContainer.innerHTML += `<span class="ward-pill">${wName}: <strong>${cnt}</strong></span>`;
+                        pillsContainer.innerHTML += `<span class="ward-pill">${escapeHtml(wName)}: <strong>${cnt}</strong></span>`;
                     });
                 }
             } else {
@@ -2355,7 +2924,7 @@
                 } else {
                     displayWards.forEach(wName => {
                         const cnt = scoped.filter(r => r.ward === wName).length;
-                        pillsContainer.innerHTML += `<span class="ward-pill">${wName}: <strong>${cnt}</strong></span>`;
+                        pillsContainer.innerHTML += `<span class="ward-pill">${escapeHtml(wName)}: <strong>${cnt}</strong></span>`;
                     });
                 }
             }
@@ -2395,7 +2964,7 @@
                 "Booster Due": "pill-booster",
                 "Deferred": "pill-deferred"
             };
-            return '<span class="pill ' + (classes[status] || '') + '">' + status + '</span>';
+            return '<span class="pill ' + (classes[status] || '') + '">' + escapeHtml(status) + '</span>';
         }
 
         function renderTable() {
@@ -2408,7 +2977,8 @@
             const filtered = countyScoped.filter(r => {
                 const matchQ = !q || [
                     r.county, r.subcounty, r.ownerName, r.ownerContact, r.dogName,
-                    r.ward, r.location, r.villageLandmark, r.certificateNo, r.dogDescription
+                    r.ward, r.location, r.villageLandmark, r.certificateNo, r.dogDescription,
+                    r.sterilizationStatus, r.sterilizationType, r.sterilizationNotes
                 ].some(val => (val || "").toLowerCase().includes(q));
                 const matchSub = !fSubcounty || r.subcounty === fSubcounty;
                 const matchWard = !fWard || r.ward === fWard;
@@ -2429,17 +2999,28 @@
             const mapBounds = [];
 
             tbody.innerHTML = filtered.map(r => {
-                const countyPrefix = r.county ? r.county + " • " : "";
-                const wardText = r.ward || "Unspecified Ward";
-                const locText = r.location ? " / " + r.location : "";
-                const landmarkText = r.villageLandmark ? " • " + r.villageLandmark : "";
-                const accText = r.gpsAccuracy ? '<div class="t-sub">&plusmn;' + r.gpsAccuracy + '</div>' : "";
-                const certText = r.certificateNo ? '<div class="t-sub" style="margin-top:3px;">Cert: ' + r.certificateNo + '</div>' : "";
+                const countyPrefix = r.county ? escapeHtml(r.county) + " • " : "";
+                const wardText = escapeHtml(r.ward || "Unspecified Ward");
+                const locText = r.location ? " / " + escapeHtml(r.location) : "";
+                const landmarkText = r.villageLandmark ? " • " + escapeHtml(r.villageLandmark) : "";
+                const accText = r.gpsAccuracy ? '<div class="t-sub">&plusmn;' + escapeHtml(r.gpsAccuracy) + '</div>' : "";
+                const certText = r.certificateNo ? '<div class="t-sub" style="margin-top:3px;">Cert: ' + escapeHtml(r.certificateNo) + '</div>' : "";
+
+                const hasSterile = Boolean(r.sterilizationStatus || r.sterilizationDate || r.sterilizationType);
+                const sterileBadge = hasSterile
+                    ? `<div><span class="pill pill-sterile">${escapeHtml(r.sterilizationStatus || "Sterilization")}</span></div>`
+                    : "";
+                const sterileMeta = (r.sterilizationType || r.sterilizationDate)
+                    ? `<div class="t-sub">${escapeHtml([r.sterilizationType, r.sterilizationDate].filter(Boolean).join(" • "))}</div>`
+                    : "";
 
                 const lat = parseFloat(r.latitude);
                 const lng = parseFloat(r.longitude);
                 if (!isNaN(lat) && !isNaN(lng)) {
                     mapBounds.push([lat, lng]);
+                    const sterilePopupLine = hasSterile
+                        ? `<br>Sterilization: ${escapeHtml(r.sterilizationStatus || "Yes")} ${r.sterilizationDate ? "(" + escapeHtml(r.sterilizationDate) + ")" : ""}`
+                        : "";
                     L.circleMarker([lat, lng], {
                         radius: 6,
                         color: r.vaccinationStatus === 'Vaccinated' ? '#457a00' : '#dc640d',
@@ -2447,19 +3028,19 @@
                         fillOpacity: 0.8,
                         weight: 1
                     }).bindPopup(
-                        `<b>${r.dogName}</b> (${r.ownerName})<br>${r.county || ""} • ${wardText}<br>Status: ${r.vaccinationStatus}`
+                        `<b>${escapeHtml(r.dogName)}</b> (${escapeHtml(r.ownerName)})<br>${escapeHtml(r.county || "")} • ${wardText}<br>Status: ${escapeHtml(r.vaccinationStatus)}${sterilePopupLine}`
                     ).addTo(markersLayer);
                 }
 
                 return '<tr>' +
-                    '<td><div class="t-bold">' + countyPrefix + wardText + '</div><div class="t-sub">' + (r.subcounty || "") + locText + landmarkText + '</div></td>' +
-                    '<td><div class="t-bold">' + r.ownerName + '</div><div class="t-sub">' + r.ownerContact + '</div></td>' +
-                    '<td><div class="t-bold">' + r.dogName + '</div><div class="t-sub t-desc" title="' + r.dogDescription + '">' + r.dogDescription + '</div></td>' +
-                    '<td class="t-mono">' + r.latitude + ',<br/>' + r.longitude + accText + '</td>' +
-                    '<td>' + getStatusPill(r.vaccinationStatus) + certText + '</td>' +
+                    '<td><div class="t-bold">' + countyPrefix + wardText + '</div><div class="t-sub">' + escapeHtml(r.subcounty || "") + locText + landmarkText + '</div></td>' +
+                    '<td><div class="t-bold">' + escapeHtml(r.ownerName) + '</div><div class="t-sub">' + escapeHtml(r.ownerContact) + '</div></td>' +
+                    '<td><div class="t-bold">' + escapeHtml(r.dogName) + '</div><div class="t-sub t-desc" title="' + escapeHtml(r.dogDescription) + '">' + escapeHtml(r.dogDescription) + '</div></td>' +
+                    '<td class="t-mono">' + escapeHtml(r.latitude) + ',<br/>' + escapeHtml(r.longitude) + accText + '</td>' +
+                    '<td>' + getStatusPill(r.vaccinationStatus) + certText + sterileBadge + sterileMeta + '</td>' +
                     '<td><div class="row-actions">' +
-                        '<button type="button" class="btn-act btn-edit" onclick="startEdit(\'' + r.id + '\')">Edit</button>' +
-                        '<button type="button" class="btn-act btn-del" onclick="deleteRecord(\'' + r.id + '\')">Delete</button>' +
+                        '<button type="button" class="btn-act btn-edit" onclick="startEdit(\'' + escapeHtml(r.id) + '\')">Edit</button>' +
+                        '<button type="button" class="btn-act btn-del" onclick="deleteRecord(\'' + escapeHtml(r.id) + '\')">Delete</button>' +
                     '</div></td>' +
                 '</tr>';
             }).join("");
@@ -2479,14 +3060,16 @@
                 "Record ID", "County", "Subcounty", "Ward", "Location", "Village/Landmark",
                 "Owner Name", "Owner Contact", "Latitude", "Longitude", "GPS Accuracy",
                 "Dog Name", "Dog Description", "Vaccination Status",
-                "Certificate No", "Vaccine Batch No", "Recorded By", "Timestamp"
+                "Certificate No", "Vaccine Batch No", "Recorded By", "Timestamp",
+                "Sterilization Status", "Sterilization Date", "Sterilization Type", "Sterilization Notes"
             ];
 
             const rows = scoped.map(r => [
                 r.id, r.county, r.subcounty, r.ward, r.location, r.villageLandmark,
                 r.ownerName, r.ownerContact, r.latitude, r.longitude, r.gpsAccuracy,
                 r.dogName, r.dogDescription, r.vaccinationStatus,
-                r.certificateNo, r.vaccineBatchNo, r.recordedBy, r.createdAt
+                r.certificateNo, r.vaccineBatchNo, r.recordedBy, r.createdAt,
+                r.sterilizationStatus, r.sterilizationDate, r.sterilizationType, r.sterilizationNotes
             ].map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(","));
 
             const scopeSlug = (!activeCountyName || activeCountyName === "__ALL__")
